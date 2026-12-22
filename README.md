@@ -2,7 +2,7 @@
 
 > A fan-made High on Life mod: talking guns, Bounty Hunter armor with jetpack and alien worlds.
 
-![Minecraft](https://img.shields.io/badge/Minecraft-26.1.2-62b47a) ![NeoForge](https://img.shields.io/badge/loader-NeoForge-e68c37) ![Release](https://img.shields.io/github/v/release/ArdinyoGitHub/mchol)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.3-62b47a) ![NeoForge](https://img.shields.io/badge/loader-NeoForge-e68c37) ![Release](https://img.shields.io/github/v/release/ArdinyoGitHub/mchol)
 
 An unofficial, fan-made mod inspired by **High on Life**. Become an intergalactic bounty hunter in Minecraft.
 
@@ -32,7 +32,7 @@ All items are in the **High On Life** creative tab.
 
 | | |
 |---|---|
-| Minecraft | 26.1.2 (release jar) — source tree already ported to 26.3 |
+| Minecraft | 26.3 (2.0.0) or 26.1.2 (1.0.0) |
 | Loader | NeoForge |
 
 ## Download
