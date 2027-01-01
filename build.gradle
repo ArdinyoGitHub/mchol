@@ -9,7 +9,7 @@ base.archivesName = "modid"
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
-    version = "26.3.0.38-beta"
+    version = "26.3.0.99"
 
     runs {
         client {

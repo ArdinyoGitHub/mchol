@@ -4,6 +4,7 @@
   "package": "net.mcreator.mchol.sky.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "LevelRendererMixin"
+    "LevelRendererMixin",
+    "IrisWorldTimeMixin"
   ]
 }

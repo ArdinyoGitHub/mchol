@@ -13,8 +13,10 @@ public class BountyHunterLeggingsTickEventProcedure {
 		if (entity == null)
 			return;
 		McholMod.queueServerWork(580, () -> {
-			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-				_entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 2, false, false));
+			if (!(entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(MobEffects.REGENERATION))) {
+				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+					_entity.addEffect(new MobEffectInstance(MobEffects.SATURATION, 100, 0, false, false));
+			}
 		});
 	}
 }

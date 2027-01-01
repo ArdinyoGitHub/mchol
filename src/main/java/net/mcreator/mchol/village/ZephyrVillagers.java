@@ -1,6 +1,7 @@
 package net.mcreator.mchol.village;
 
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -37,7 +38,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.Queue;
 
 /**
- * Puts one Zephyr villager (sells the BH9K) in every newly generated overworld village, Gene and Mr. Keeps in every
+ * Every villager in the Zephyr dimension is a Zephyr villager (sells the BH9K). Puts one in every third newly generated overworld village (by chance), Gene and Mr. Keeps in every
  * newly generated Zephyr village (mchol:zephyr_village),
  * and loads the trade list from a built-in data pack because MCreator rewrites its own (empty) trade tag on every build.
  */
@@ -51,6 +52,9 @@ public class ZephyrVillagers {
 
 	/** The village structure in the Zephyr dimension; Gene and Mr. Keeps live only there. */
 	public static final ResourceKey<Structure> ZEPHYR_VILLAGE = ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(McholMod.MODID, "zephyr_village"));
+
+	private static final int OVERWORLD_VILLAGE_ODDS = 3;
+	private static final ResourceKey<Level> ZEPHYR = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(McholMod.MODID, "zephyr_paradise"));
 
 	private record PendingSpawn(ResourceKey<Level> dimension, BlockPos center, long createdAt, boolean zephyrVillage) {
 	}
@@ -80,9 +84,17 @@ public class ZephyrVillagers {
 				BlockPos center = start.getPieces().getFirst().getBoundingBox().getCenter();
 				if (holder.is(ZEPHYR_VILLAGE))
 					PENDING.add(new PendingSpawn(level.dimension(), center, level.getGameTime(), true));
-				else if (overworld && holder.is(StructureTags.VILLAGE))
+				else if (overworld && holder.is(StructureTags.VILLAGE) && level.getRandom().nextInt(OVERWORLD_VILLAGE_ODDS) == 0)
 					PENDING.add(new PendingSpawn(level.dimension(), center, level.getGameTime(), false));
 			}
+		}
+
+		/** Also catches villagers of older villages, newborns and cured zombie villagers. */
+		@SubscribeEvent
+		public static void onEntityTick(EntityTickEvent.Post event) {
+			if (event.getEntity() instanceof Villager villager && villager.tickCount % 20 == 1 && villager.level() instanceof ServerLevel level && level.dimension() == ZEPHYR
+					&& !villager.getVillagerData().profession().is(PROFESSION))
+				makeZephyr(level, villager);
 		}
 
 		@SubscribeEvent
@@ -111,6 +123,12 @@ public class ZephyrVillagers {
 		}
 	}
 
+	private static void makeZephyr(ServerLevel level, Villager villager) {
+		villager.setVillagerData(villager.getVillagerData().withProfession(level.registryAccess(), PROFESSION));
+		// without any experience a villager that has no job site block nearby loses its profession
+		villager.setVillagerXp(Math.max(1, villager.getVillagerXp()));
+	}
+
 	private static void spawnZephyrVillager(ServerLevel level, BlockPos center) {
 		Villager villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.STRUCTURE);
 		if (villager == null)
@@ -118,9 +136,7 @@ public class ZephyrVillagers {
 		BlockPos pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, center);
 		villager.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.getRandom().nextFloat() * 360, 0);
 		villager.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
-		villager.setVillagerData(villager.getVillagerData().withProfession(level.registryAccess(), PROFESSION));
-		// without any experience a villager that has no job site block nearby loses its profession
-		villager.setVillagerXp(1);
+		makeZephyr(level, villager);
 		level.addFreshEntity(villager);
 	}
 }

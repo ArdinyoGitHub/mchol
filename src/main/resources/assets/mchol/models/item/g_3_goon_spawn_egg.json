@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "mchol:item/g_3_goon_spawn_egg_generated"
+  }
+}

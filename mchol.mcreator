@@ -368,22 +368,6 @@
           {
             "name": "entity",
             "type": "entity"
-          },
-          {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
-            "name": "world",
-            "type": "world"
           }
         ]
       },
@@ -653,22 +637,6 @@
           {
             "name": "entity",
             "type": "entity"
-          },
-          {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
-            "name": "world",
-            "type": "world"
           }
         ]
       },
@@ -714,7 +682,7 @@
         "files": [
           "src/main/resources/data/mchol/dimension_type/gatlus.json",
           "src/main/resources/data/mchol/dimension/gatlus.json",
-          "src/main/resources/data/mchol/timeline/gatlus_effects.json"
+          "src/main/resources/data/mchol/timeline/gatlus_fixed.json"
         ]
       },
       "path": "~/Dimensions"
@@ -905,16 +873,7 @@
         "files": [
           "src/main/java/net/mcreator/mchol/procedures/ZephyrParadisePlayerEntersDimensionProcedure.java"
         ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          },
-          {
-            "name": "world",
-            "type": "world"
-          }
-        ]
+        "dependencies": []
       },
       "path": "~/Dimensions"
     },
@@ -2224,18 +2183,40 @@
         ]
       },
       "path": "~/Guns"
+    },
+    {
+      "name": "G3Goon",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "g_3_goon",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/mchol/models/item/g_3_goon_spawn_egg.json",
+          "src/main/resources/assets/mchol/items/g_3_goon_spawn_egg.json",
+          "src/main/java/net/mcreator/mchol/entity/G3GoonEntity.java",
+          "src/main/java/net/mcreator/mchol/client/renderer/G3GoonRenderer.java"
+        ]
+      }
+    },
+    {
+      "name": "G3Heavy",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "g_3_heavy",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/mchol/entity/G3HeavyEntity.java",
+          "src/main/resources/assets/mchol/models/item/g_3_heavy_spawn_egg.json",
+          "src/main/java/net/mcreator/mchol/client/renderer/G3HeavyRenderer.java",
+          "src/main/resources/assets/mchol/items/g_3_heavy_spawn_egg.json"
+        ]
+      }
     }
   ],
   "variable_elements": [],
   "sound_elements": [
-    {
-      "name": "zephyrtobacco",
-      "files": [
-        "ytmp3-converter.com_320kbps-zephyr"
-      ],
-      "category": "neutral",
-      "subtitle": "Tobacoo - Zephyr"
-    },
     {
       "name": "gushot",
       "files": [
@@ -2357,40 +2338,16 @@
       "~ZephyraLeaves@CUSTOM:ZephyraLeaves",
       "~ZephyrLeaves@CUSTOM:ZephyrLeaves"
     ],
-    "BIOMES:minecraft:has_structure/end_city": [
-      "~Gatlussurface@CUSTOM:Gatlussurface"
-    ],
     "BIOMES:minecraft:has_structure/ruined_portal_nether": [
       "~Terenne@CUSTOM:Terenne",
       "~Gatlussurface@CUSTOM:Gatlussurface"
     ],
-    "BIOMES:minecraft:has_structure/mineshaft_mesa": [
-      "~Terenne@CUSTOM:Terenne"
-    ],
-    "BIOMES:minecraft:has_structure/desert_pyramid": [
-      "~Terenne@CUSTOM:Terenne"
-    ],
-    "BIOMES:minecraft:has_structure/nether_fossil": [
-      "~Terenne@CUSTOM:Terenne"
-    ],
-    "ITEMS:minecraft:head_armor": [
-      "~BountyHunter@CUSTOM:BountyHunter.helmet"
-    ],
-    "ITEMS:minecraft:chest_armor": [
-      "~BountyHunter@CUSTOM:BountyHunter.body"
-    ],
-    "ITEMS:minecraft:leg_armor": [
-      "~BountyHunter@CUSTOM:BountyHunter.legs"
-    ],
-    "ITEMS:minecraft:foot_armor": [
-      "~BountyHunter@CUSTOM:BountyHunter.boots"
-    ],
     "BLOCKS:minecraft:overworld_carver_replaceables": [
-      "~Gatlus@CUSTOM:Corrupteddirt",
+      "~ZephyrParadise@CUSTOM:ZephyrStone",
+      "~ZephyrParadise@CUSTOM:ZephyrMain",
       "~PortTerenne@Blocks.SMOOTH_RED_SANDSTONE",
       "~PortTerenne@Blocks.RED_SANDSTONE#0",
-      "~ZephyrParadise@CUSTOM:ZephyrStone",
-      "~ZephyrParadise@CUSTOM:ZephyrMain"
+      "~Gatlus@CUSTOM:Corrupteddirt"
     ],
     "POINTS_OF_INTEREST:minecraft:acquirable_job_site": [
       "~Zephyrvillager@CUSTOM:Zephyrvillager"
@@ -2472,6 +2429,30 @@
     ],
     "ITEMS:minecraft:chest_boats": [
       "~ZephyraBlueChestBoat@CUSTOM:ZephyraBlueChestBoat"
+    ],
+    "BIOMES:minecraft:has_structure/end_city": [
+      "~Gatlussurface@CUSTOM:Gatlussurface"
+    ],
+    "BIOMES:minecraft:has_structure/mineshaft_mesa": [
+      "~Terenne@CUSTOM:Terenne"
+    ],
+    "BIOMES:minecraft:has_structure/desert_pyramid": [
+      "~Terenne@CUSTOM:Terenne"
+    ],
+    "BIOMES:minecraft:has_structure/nether_fossil": [
+      "~Terenne@CUSTOM:Terenne"
+    ],
+    "ITEMS:minecraft:head_armor": [
+      "~BountyHunter@CUSTOM:BountyHunter.helmet"
+    ],
+    "ITEMS:minecraft:chest_armor": [
+      "~BountyHunter@CUSTOM:BountyHunter.body"
+    ],
+    "ITEMS:minecraft:leg_armor": [
+      "~BountyHunter@CUSTOM:BountyHunter.legs"
+    ],
+    "ITEMS:minecraft:foot_armor": [
+      "~BountyHunter@CUSTOM:BountyHunter.boots"
     ]
   },
   "tab_element_order": {},
@@ -2510,7 +2491,7 @@
       "item_group.mchol.high_on_life": "High On Life",
       "item.mchol.corrupteddirt": "Gatlus Soil",
       "item.mchol.flameflower": "Flameflower",
-      "gui.mchol.bounty_hunter_9000_gui.label_bring_another_bh9k_so_you_dont_g": "Bring another BH9K so you dont get stuck!",
+      "gui.mchol.bounty_hunter_9000_gui.label_bring_another_bh9k_so_you_dont_g": "A BH9K opens on the other side too!",
       "item.mchol.bounty_hunter_boots": "Bounty Hunter Boots",
       "block.mchol.skyflower": "Skyflower",
       "entity.mchol.merk": "Merk",
@@ -2582,7 +2563,11 @@
       "item.mchol.portal_unit.description_0": "Smithing Table: Sweezy -\u003e Portal Sweezy",
       "entity.mchol.creature_minion": "Creature Child",
       "item.mchol.creature_minion_spawn_egg": "Creature Child Spawn Egg",
-      "item.mchol.lezduit": "Lezduit"
+      "item.mchol.lezduit": "Lezduit",
+      "entity.mchol.g_3_goon": "G3 Goon",
+      "item.mchol.g_3_goon_spawn_egg": "G3 Goon Spawn Egg",
+      "entity.mchol.g_3_heavy": "G3 Heavy",
+      "item.mchol.g_3_heavy_spawn_egg": "G3 Heavy Spawn Egg"
     }
   },
   "metadata": {
@@ -2663,7 +2648,7 @@
     "modName": "MCHOL",
     "version": "1.0.0",
     "author": "Ardinyo",
-    "websiteURL": " ",
+    "websiteURL": "https://ardinyogithub.github.io/ardin.dev/",
     "license": "Not specified",
     "serverSideOnly": false,
     "requiredMods": [],

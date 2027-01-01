@@ -8,9 +8,6 @@
     "water_color": -3381760
   },
   "attributes": {
-    "minecraft:audio/ambient_sounds": {
-      "loop": "mchol:portterenne"
-    },
     "minecraft:visual/sky_color": -3381760,
     "minecraft:visual/fog_color": -3381760,
     "minecraft:visual/water_fog_color": 329011,

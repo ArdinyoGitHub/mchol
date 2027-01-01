@@ -22,6 +22,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.BuiltInRegistries;
 
+import net.mcreator.mchol.guns.fx.GunFx;
 import net.mcreator.mchol.init.McholModItems;
 import net.mcreator.mchol.init.McholModEntities;
 import net.mcreator.mchol.guns.GunSpec;
@@ -86,6 +87,7 @@ public class MerkGuns {
 			return;
 		for (int i = 0; i < spec.pellets() * volleys; i++)
 			GunHandler.spawnProjectile(shooter, spec, direction, spec.speed(), spec.inaccuracy() + extraInaccuracy, spec.damage() * damageScale, spec.lifetime(), spec.gravity());
+		GunFx.shot(shooter, direction, false);
 		// GlobEntity.shoot already played the Kenny sound, add the gun's own sound for the others
 		if (!"mchol:kennyshot".equals(spec.sound())) {
 			SoundEvent sound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(spec.sound()));

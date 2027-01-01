@@ -71,6 +71,14 @@ public class McholModEntities {
 			EntityType.Builder.<CreatureMinionEntity>of(CreatureMinionEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
 
 					.sized(0.45f, 0.75f));
+	public static final DeferredHolder<EntityType<?>, EntityType<G3GoonEntity>> G_3_GOON = register("g_3_goon",
+			EntityType.Builder.<G3GoonEntity>of(G3GoonEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1f, 2f));
+	public static final DeferredHolder<EntityType<?>, EntityType<G3HeavyEntity>> G_3_HEAVY = register("g_3_heavy",
+			EntityType.Builder.<G3HeavyEntity>of(G3HeavyEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.7f, 3.3f));
 
 	// Start of user code block custom entities
 	// End of user code block custom entities
@@ -88,6 +96,8 @@ public class McholModEntities {
 		GeneEntity.init(event);
 		MrKeepsEntity.init(event);
 		CreatureMinionEntity.init(event);
+		G3GoonEntity.init(event);
+		G3HeavyEntity.init(event);
 	}
 
 	@SubscribeEvent
@@ -100,5 +110,7 @@ public class McholModEntities {
 		event.put(GENE.get(), GeneEntity.createAttributes().build());
 		event.put(MR_KEEPS.get(), MrKeepsEntity.createAttributes().build());
 		event.put(CREATURE_MINION.get(), CreatureMinionEntity.createAttributes().build());
+		event.put(G_3_GOON.get(), G3GoonEntity.createAttributes().build());
+		event.put(G_3_HEAVY.get(), G3HeavyEntity.createAttributes().build());
 	}
 }

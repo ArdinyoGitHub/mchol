@@ -56,6 +56,8 @@ public class McholMod {
 		McholModMenus.REGISTRY.register(modEventBus);
 		McholModVillagerProfessions.PROFESSIONS.register(modEventBus);
 		// Start of user code block mod init
+		net.mcreator.mchol.portal.BH9KPortal.register(modEventBus);
+		net.mcreator.mchol.sandworm.SandwormRegistry.register(modEventBus);
 		// End of user code block mod init
 	}
 

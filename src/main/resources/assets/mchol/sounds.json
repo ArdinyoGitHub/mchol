@@ -1,13 +1,4 @@
 {
-  "zephyrtobacco": {
-    "subtitle": "subtitles.zephyrtobacco",
-    "sounds": [
-      {
-        "name": "mchol:ytmp3-converter.com_320kbps-zephyr",
-        "stream": false
-      }
-    ]
-  },
   "gushot": {
     "sounds": [
       {

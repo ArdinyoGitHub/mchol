@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "mchol:zephyr_paradise_biome",
+    "mchol:zephyr_paradise_biome_2"
+  ],
+  "spawners": {
+    "type": "mchol:g_3_goon",
+    "weight": 2,
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    }
+  }
+}

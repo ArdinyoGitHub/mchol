@@ -24,15 +24,16 @@
     "minecraft:gameplay/can_start_raid": true,
     "minecraft:gameplay/respawn_anchor_works": false
   },
-  "has_skylight": true,
+  "has_skylight": false,
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "coordinate_scale": 1,
   "ambient_light": 0,
   "infiniburn": "#minecraft:infiniburn_overworld",
+  "has_fixed_time": true,
   "timelines": [
     "minecraft:villager_schedule",
-    "mchol:gatlus_effects"
+    "mchol:gatlus_fixed"
   ],
   "default_clock": "minecraft:overworld",
   "min_y": -64,

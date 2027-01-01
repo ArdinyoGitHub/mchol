@@ -67,10 +67,10 @@ public class ZephyrParadiseBiome2LeaveDecorator extends LeaveVineDecorator {
 	}
 
 	private static void addVine(BlockPos pos, Direction direction, TreeDecorator.Context context) {
-		context.setBlock(pos, Blocks.TWISTING_VINES.defaultBlockState());
+		context.setBlock(pos, Blocks.AIR.defaultBlockState());
 		int i = 4;
 		for (BlockPos blockpos = pos.below(); context.isAir(blockpos) && i > 0; --i) {
-			context.setBlock(blockpos, oriented(Blocks.TWISTING_VINES.defaultBlockState(), direction));
+			context.setBlock(blockpos, oriented(Blocks.AIR.defaultBlockState(), direction));
 			blockpos = blockpos.below();
 		}
 	}

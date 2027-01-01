@@ -69,7 +69,7 @@
     "minHeight": 15,
     "treeStem": "CUSTOM:ZephyraBlueLog",
     "treeBranch": "CUSTOM:ZephyraBlueLeaves",
-    "treeVines": "Blocks.TWISTING_VINES",
+    "treeVines": "Blocks.AIR",
     "treeFruits": "Blocks.AIR",
     "defaultFeatures": [
       "Caves",

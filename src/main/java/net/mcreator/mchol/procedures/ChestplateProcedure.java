@@ -14,7 +14,7 @@ public class ChestplateProcedure {
 			return;
 		McholMod.queueServerWork(600, () -> {
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-				_entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60, 2, false, false));
+				_entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60, 1, false, false));
 		});
 	}
 }

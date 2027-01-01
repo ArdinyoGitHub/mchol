@@ -26,9 +26,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.particles.DustParticleOptions;
 
+import net.mcreator.mchol.guns.fx.GunFx;
 import net.mcreator.mchol.entity.CreatureChildrenEntity;
 import net.mcreator.mchol.McholMod;
 
@@ -54,7 +53,6 @@ public class CreatureMinions {
 	/** Children alive at once per shooter; the oldest pops when a new one lands. */
 	private static final int MAX_PER_OWNER = 6;
 	private static final double SEARCH_RADIUS = 14;
-	private static final int CYAN = 0x2FB8F0;
 
 	private static final class State {
 		@Nullable
@@ -210,7 +208,7 @@ public class CreatureMinions {
 			target.setInvulnerableTime(0);
 		target.hurtServer(level, source, (float) (BITE_DAMAGE * state.damageScale));
 		level.playSound(null, minion.getX(), minion.getY(), minion.getZ(), SoundEvents.FOX_BITE, SoundSource.PLAYERS, 0.5f, 1.4f + minion.getRandom().nextFloat() * 0.3f);
-		level.sendParticles(ParticleTypes.CRIT, minion.getX(), minion.getY() + 0.3, minion.getZ(), 3, 0.15, 0.15, 0.15, 0.1);
+		GunFx.pop(minion, 0.45f);
 	}
 
 	private static void latch(Mob minion, State state, LivingEntity target) {
@@ -232,8 +230,7 @@ public class CreatureMinions {
 	private static void pop(Mob minion) {
 		STATES.remove(minion);
 		if (minion.level() instanceof ServerLevel level) {
-			level.sendParticles(ParticleTypes.POOF, minion.getX(), minion.getY() + 0.3, minion.getZ(), 6, 0.15, 0.15, 0.15, 0.02);
-			level.sendParticles(new DustParticleOptions(CYAN, 1.0f), minion.getX(), minion.getY() + 0.3, minion.getZ(), 8, 0.2, 0.2, 0.2, 0);
+			GunFx.pop(minion, 1);
 			level.playSound(null, minion.getX(), minion.getY(), minion.getZ(), SoundEvents.SLIME_SQUISH_SMALL, SoundSource.PLAYERS, 0.6f, 1.5f);
 		}
 		minion.discard();

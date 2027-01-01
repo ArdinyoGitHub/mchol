@@ -49,7 +49,7 @@ public record BountyHunter9000GUIButtonMessage(int buttonID, int x, int y, int z
 			return;
 		if (buttonID == 0) {
 
-			ZepyhrtpProcedure.execute(world, x, y, z, entity);
+			ZepyhrtpProcedure.execute(entity);
 		}
 		if (buttonID == 1) {
 
@@ -69,7 +69,7 @@ public record BountyHunter9000GUIButtonMessage(int buttonID, int x, int y, int z
 		}
 		if (buttonID == 5) {
 
-			PortpProcedure.execute(world, x, y, z, entity);
+			PortpProcedure.execute(entity);
 		}
 	}
 

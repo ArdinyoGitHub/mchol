@@ -79,7 +79,7 @@ public class LezduitRepair {
 
 	/** A broken Lezduit only crackles; called by GunHandler instead of firing. */
 	static void onTriggerBroken(ServerPlayer player) {
-		player.sendOverlayMessage(Component.translatableWithFallback("hud.mchol.lezduit_broken", "Lezduit is broken. Gene can repair him.").withStyle(ChatFormatting.RED));
+		player.sendOverlayMessage(Component.translatableWithFallback("hud.mchol.lezduit_broken", "Lezduit is broken.").withStyle(ChatFormatting.RED));
 		player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.REDSTONE_TORCH_BURNOUT, SoundSource.PLAYERS, 0.5f, 1.6f);
 	}
 

@@ -22,7 +22,7 @@ public class ZephyrParadiseDimension {
 		double y = entity.getY();
 		double z = entity.getZ();
 		if (event.getTo() == ResourceKey.create(Registries.DIMENSION, Identifier.parse("mchol:zephyr_paradise"))) {
-			ZephyrParadisePlayerEntersDimensionProcedure.execute(world, entity);
+			ZephyrParadisePlayerEntersDimensionProcedure.execute();
 		}
 	}
 }

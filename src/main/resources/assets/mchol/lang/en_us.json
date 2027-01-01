@@ -32,7 +32,7 @@
   "item_group.mchol.high_on_life": "High On Life",
   "item.mchol.corrupteddirt": "Gatlus Soil",
   "item.mchol.flameflower": "Flameflower",
-  "gui.mchol.bounty_hunter_9000_gui.label_bring_another_bh9k_so_you_dont_g": "Bring another BH9K so you dont get stuck!",
+  "gui.mchol.bounty_hunter_9000_gui.label_bring_another_bh9k_so_you_dont_g": "A BH9K opens on the other side too!",
   "item.mchol.bounty_hunter_boots": "Bounty Hunter Boots",
   "block.mchol.skyflower": "Skyflower",
   "entity.mchol.merk": "Merk",
@@ -104,5 +104,9 @@
   "item.mchol.portal_unit.description_0": "Smithing Table: Sweezy -> Portal Sweezy",
   "entity.mchol.creature_minion": "Creature Child",
   "item.mchol.creature_minion_spawn_egg": "Creature Child Spawn Egg",
-  "item.mchol.lezduit": "Lezduit"
+  "item.mchol.lezduit": "Lezduit",
+  "entity.mchol.g_3_goon": "G3 Goon",
+  "item.mchol.g_3_goon_spawn_egg": "G3 Goon Spawn Egg",
+  "entity.mchol.g_3_heavy": "G3 Heavy",
+  "item.mchol.g_3_heavy_spawn_egg": "G3 Heavy Spawn Egg"
 }

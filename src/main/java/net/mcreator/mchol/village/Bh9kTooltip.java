@@ -22,7 +22,7 @@ public class Bh9kTooltip {
 			return;
 		var lines = event.getToolTip();
 		lines.add(Component.literal("Bounty Hunter 9000").withStyle(ChatFormatting.GREEN));
-		lines.add(Component.literal("Place it and right click to teleport.").withStyle(ChatFormatting.GRAY));
+		lines.add(Component.literal("Opens a portal. Right click it to pick a world, then walk through.").withStyle(ChatFormatting.GRAY));
 		lines.add(Component.literal("Destinations: Zephyr Paradise, Gatlus, Port Terenne,").withStyle(ChatFormatting.GRAY));
 		lines.add(Component.literal("Overworld, Nether, End").withStyle(ChatFormatting.GRAY));
 	}

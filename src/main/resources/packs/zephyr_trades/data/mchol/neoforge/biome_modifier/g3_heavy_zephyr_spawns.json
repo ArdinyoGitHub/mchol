@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "mchol:zephyr_paradise_biome",
+    "mchol:zephyr_paradise_biome_2"
+  ],
+  "spawners": {
+    "type": "mchol:g_3_heavy",
+    "weight": 1,
+    "count": 1
+  }
+}

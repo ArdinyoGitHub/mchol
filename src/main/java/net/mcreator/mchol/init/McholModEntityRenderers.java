@@ -33,5 +33,7 @@ public class McholModEntityRenderers {
 		event.registerEntityRenderer(McholModEntities.GENE.get(), GeneRenderer::new);
 		event.registerEntityRenderer(McholModEntities.MR_KEEPS.get(), MrKeepsRenderer::new);
 		event.registerEntityRenderer(McholModEntities.CREATURE_MINION.get(), CreatureMinionRenderer::new);
+		event.registerEntityRenderer(McholModEntities.G_3_GOON.get(), G3GoonRenderer::new);
+		event.registerEntityRenderer(McholModEntities.G_3_HEAVY.get(), G3HeavyRenderer::new);
 	}
 }

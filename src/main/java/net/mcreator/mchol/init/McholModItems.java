@@ -79,6 +79,8 @@ public class McholModItems {
 	public static final DeferredItem<Item> PORTAL_UNIT;
 	public static final DeferredItem<Item> CREATURE_MINION_SPAWN_EGG;
 	public static final DeferredItem<Item> LEZDUIT;
+	public static final DeferredItem<Item> G_3_GOON_SPAWN_EGG;
+	public static final DeferredItem<Item> G_3_HEAVY_SPAWN_EGG;
 	static {
 		KENNY = register("kenny", KennyItem::new);
 		GUS = register("gus", GusItem::new);
@@ -141,6 +143,8 @@ public class McholModItems {
 		PORTAL_UNIT = register("portal_unit", PortalUnitItem::new);
 		CREATURE_MINION_SPAWN_EGG = register("creature_minion_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(McholModEntities.CREATURE_MINION.get())));
 		LEZDUIT = register("lezduit", LezduitItem::new);
+		G_3_GOON_SPAWN_EGG = register("g_3_goon_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(McholModEntities.G_3_GOON.get())));
+		G_3_HEAVY_SPAWN_EGG = register("g_3_heavy_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(McholModEntities.G_3_HEAVY.get())));
 	}
 
 	// Start of user code block custom items

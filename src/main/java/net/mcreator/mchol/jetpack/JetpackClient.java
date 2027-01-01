@@ -32,7 +32,7 @@ public class JetpackClient {
 	private static final float THRUST_COST = 1.7f; // ~3 seconds of thrust on a full tank
 	private static final float HOVER_COST = 0.9f; // ~5.5 seconds of hovering on a full tank
 	private static final float REFUEL_RATE = 1.5f;
-	private static final int REFUEL_DELAY = 30; // ticks on the ground before refueling starts
+	private static final int REFUEL_DELAY = 10; // ticks on the ground after a flight before refueling starts, hops in between don't reset it
 	/** Fastest climb speed while thrusting (blocks per tick, before vanilla gravity/drag). */
 	private static final double MAX_CLIMB = 0.42;
 	/** Hovering doesn't hold you in place, you sink: about 2.7 blocks per second. */
@@ -88,6 +88,7 @@ public class JetpackClient {
 				thrust = jumpDown && fuel > 0;
 				fly(player, thrust);
 				fuel -= thrust ? THRUST_COST : HOVER_COST;
+				groundTicks = 0;
 				if (fuel <= 0) {
 					fuel = 0;
 					active = false;
@@ -96,8 +97,6 @@ public class JetpackClient {
 				if (++groundTicks > REFUEL_DELAY)
 					fuel = Math.min(MAX_FUEL, fuel + REFUEL_RATE);
 			}
-			if (!player.onGround())
-				groundTicks = 0;
 
 			int state = !active ? JetpackStateMessage.OFF : thrust ? JetpackStateMessage.THRUST : JetpackStateMessage.HOVER;
 			if (state != sentState) {

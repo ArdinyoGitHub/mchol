@@ -26,7 +26,7 @@ import javax.annotation.Nullable;
 import java.util.Map;
 
 public abstract class BountyHunterItem extends Item {
-	public static ArmorMaterial ARMOR_MATERIAL = new ArmorMaterial(30, Map.of(ArmorType.BOOTS, 4, ArmorType.LEGGINGS, 5, ArmorType.CHESTPLATE, 7, ArmorType.HELMET, 5, ArmorType.BODY, 7), 9,
+	public static ArmorMaterial ARMOR_MATERIAL = new ArmorMaterial(159, Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 4, ArmorType.CHESTPLATE, 5, ArmorType.HELMET, 4, ArmorType.BODY, 5), 9,
 			BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY), 1f, 0.2f, TagKey.create(Registries.ITEM, Identifier.parse("mchol:bounty_hunter_repair_items")),
 			ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.parse("mchol:bounty_hunter")));
 

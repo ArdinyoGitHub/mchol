@@ -23,8 +23,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.particles.DustParticleOptions;
 
+import net.mcreator.mchol.guns.fx.GunFx;
 import net.mcreator.mchol.merk.MerkGuns;
 import net.mcreator.mchol.init.McholModItems;
 import net.mcreator.mchol.guns.GunSpec;
@@ -105,8 +105,8 @@ public class BossFights {
 	}
 
 	/**
-	 * Uses the held gun's alt-fire (right click ability) instead of a normal attack when it is ready: Krubis' Gus throws a
-	 * Vortex that pulls the player in, Douglas' Sweezy a Time Bubble that slows the player down.
+	 * Uses the held gun's alt-fire (right click ability) instead of a normal attack when it is ready: Krubis' Gus
+	 * vacuums the player in, Douglas' Sweezy a Time Bubble that slows the player down.
 	 */
 	private static boolean tryAltFire(Mob boss, GunSpec spec) {
 		AltFire alt = AltFire.get(boss.getMainHandItem());
@@ -128,7 +128,7 @@ public class BossFights {
 		Vec3 aim = new Vec3(target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ()).subtract(boss.getEyePosition());
 		alt.fire(boss, spec, aim);
 		// a short warning so the player can react
-		level.sendParticles(new DustParticleOptions(alt.color, 1.5f), boss.getX(), boss.getEyeY(), boss.getZ(), 20, 0.5, 0.5, 0.5, 0);
+		GunFx.charge(boss, alt);
 		return true;
 	}
 

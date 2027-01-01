@@ -16,6 +16,5 @@ public class LezduitTooltip {
 		if (!LezduitRepair.isBroken(event.getItemStack()))
 			return;
 		event.getToolTip().add(Component.translatableWithFallback("tooltip.mchol.lezduit_broken", "Broken").withStyle(ChatFormatting.RED));
-		event.getToolTip().add(Component.translatableWithFallback("tooltip.mchol.lezduit_broken_hint", "Gene can repair him.").withStyle(ChatFormatting.GRAY));
 	}
 }

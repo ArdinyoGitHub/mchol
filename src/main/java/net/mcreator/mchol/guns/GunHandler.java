@@ -17,21 +17,19 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.ChatFormatting;
 
+import net.mcreator.mchol.guns.fx.GunFx;
 import java.util.UUID;
 import java.util.Locale;
 import java.util.Map;
@@ -95,7 +93,7 @@ public class GunHandler {
 			if (sound != null)
 				level.playSound(null, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS, 1, 0.9f + level.getRandom().nextFloat() * 0.2f);
 		}
-		spawnMuzzleFlash(player, spec, look);
+		GunFx.shot(player, look, false);
 		PacketDistributor.sendToPlayer(player, new GunMessage(GunMessage.SHOT));
 		if (state.ammo <= 0)
 			startReload(player, stack, spec, state, now);
@@ -131,18 +129,9 @@ public class GunHandler {
 			return;
 		state.nextAlt = now + alt.cooldown;
 		alt.fire(player, spec);
-		spawnMuzzleFlash(player, spec, player.getLookAngle());
-		PacketDistributor.sendToPlayer(player, new GunMessage(GunMessage.SHOT));
+		if (alt != AltFire.GOOP_SUCK) // the vacuum has no recoil
+			PacketDistributor.sendToPlayer(player, new GunMessage(GunMessage.SHOT));
 		showAmmo(player, stack, spec, state);
-	}
-
-	private static void spawnMuzzleFlash(ServerPlayer player, GunSpec spec, Vec3 look) {
-		if (!(player.level() instanceof ServerLevel level))
-			return;
-		// roughly where the barrel is: in front of the eyes, a bit to the side of the main hand and down
-		Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize().scale(player.getMainArm() == HumanoidArm.RIGHT ? 0.35 : -0.35);
-		Vec3 muzzle = player.getEyePosition().add(look.scale(1.0)).add(right).add(0, -0.25, 0);
-		level.sendParticles(new DustParticleOptions(spec.muzzleColor(), 0.8f), muzzle.x, muzzle.y, muzzle.z, 4, 0.05, 0.05, 0.05, 0);
 	}
 
 	public static void tryReload(ServerPlayer player) {
@@ -183,7 +172,7 @@ public class GunHandler {
 			status = state.reloading()
 					? Component.translatableWithFallback("hud.mchol.recharging", "Recharging").withStyle(ChatFormatting.GRAY)
 							.append(Component.literal(String.format(Locale.ROOT, " %.1fs", Math.max(0, state.reloadEnd - player.level().getGameTime()) / 20f)))
-					: Component.translatableWithFallback("hud.mchol.charge", "Charge").withStyle(ChatFormatting.LIGHT_PURPLE)
+					: Component.translatableWithFallback("hud.mchol.charge", "Charge").withStyle(ChatFormatting.WHITE)
 							.append(Component.literal(String.format(Locale.ROOT, " %d%%", Math.round(100f * state.ammo / spec.magazine()))));
 		else
 			status = state.reloading()
@@ -263,7 +252,6 @@ public class GunHandler {
 		Entity entity = event.getEntity();
 		if (entity.level().isClientSide() || !entity.entityTags().contains(PROJECTILE_TAG))
 			return;
-		AltFire.trail(entity);
 		if (entity.tickCount > entity.getPersistentData().getIntOr(LIFETIME_KEY, 100)) {
 			AltFire.onExpired(entity);
 			CreatureMinions.onProjectileExpired(entity);

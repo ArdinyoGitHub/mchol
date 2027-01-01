@@ -8,9 +8,6 @@
     "water_color": -10092442
   },
   "attributes": {
-    "minecraft:audio/ambient_sounds": {
-      "loop": "mchol:gatlus"
-    },
     "minecraft:visual/sky_color": -13434829,
     "minecraft:visual/fog_color": -13434829,
     "minecraft:visual/water_fog_color": -10092442,

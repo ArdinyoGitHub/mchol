@@ -14,7 +14,6 @@ import net.mcreator.mchol.McholMod;
 
 public class McholModSounds {
 	public static final DeferredRegister<SoundEvent> REGISTRY = DeferredRegister.create(Registries.SOUND_EVENT, McholMod.MODID);
-	public static final DeferredHolder<SoundEvent, SoundEvent> ZEPHYRTOBACCO = REGISTRY.register("zephyrtobacco", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("mchol", "zephyrtobacco")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> GUSHOT = REGISTRY.register("gushot", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("mchol", "gushot")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> CREATURESHOT = REGISTRY.register("creatureshot", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("mchol", "creatureshot")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> KENNYSHOT = REGISTRY.register("kennyshot", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("mchol", "kennyshot")));

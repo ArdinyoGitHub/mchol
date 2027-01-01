@@ -48,6 +48,8 @@ public class McholModTabs {
 				tabData.accept(McholModItems.PORTAL_UNIT.get());
 				tabData.accept(McholModItems.CREATURE_MINION_SPAWN_EGG.get());
 				tabData.accept(McholModItems.LEZDUIT.get());
+				tabData.accept(McholModItems.G_3_GOON_SPAWN_EGG.get());
+				tabData.accept(McholModItems.G_3_HEAVY_SPAWN_EGG.get());
 			}).withSearchBar().build());
 
 	@SubscribeEvent
@@ -81,6 +83,8 @@ public class McholModTabs {
 			tabData.accept(McholModItems.GENE_SPAWN_EGG.get());
 			tabData.accept(McholModItems.MR_KEEPS_SPAWN_EGG.get());
 			tabData.accept(McholModItems.CREATURE_MINION_SPAWN_EGG.get());
+			tabData.accept(McholModItems.G_3_GOON_SPAWN_EGG.get());
+			tabData.accept(McholModItems.G_3_HEAVY_SPAWN_EGG.get());
 		} else if (tabData.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
 			tabData.accept(McholModBlocks.ZEPHYRA_WOOD.get().asItem());
 			tabData.accept(McholModBlocks.ZEPHYRA_LOG.get().asItem());
